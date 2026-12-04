@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     rootDir: .
-    buildCommand: git lfs install --local && git lfs pull && pip install -r backend/requirements.txt
+    buildCommand: bash backend/render_build.sh
     startCommand: gunicorn --chdir backend -w 1 -b 0.0.0.0:$PORT wsgi:app
     healthCheckPath: /api/health
     envVars:
