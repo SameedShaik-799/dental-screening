@@ -2,6 +2,7 @@ services:
   - type: web
     name: dental-screening-api
     runtime: python
+    plan: free
     rootDir: .
     buildCommand: git lfs install --local && git lfs pull && pip install -r backend/requirements.txt
     startCommand: gunicorn --chdir backend -w 1 -b 0.0.0.0:$PORT wsgi:app
