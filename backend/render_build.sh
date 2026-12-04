@@ -27,4 +27,5 @@ export PATH="/tmp/git-lfs-${LFS_VERSION}:$PATH"
 git lfs version
 git lfs install --local
 git lfs pull
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1 torchvision==0.29.1
 python -m pip install -r backend/requirements.txt
