@@ -1,0 +1,1 @@
+"""Group-aware splitting package."""

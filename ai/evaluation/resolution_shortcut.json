@@ -1,0 +1,32 @@
+{
+  "manifest_csv": "ai\\dataset\\clean_md5_manifest.csv",
+  "n_images": 10264,
+  "group_col": "phash_group_id",
+  "n_groups": 9052,
+  "max_depth": 5,
+  "n_splits": 7,
+  "seed": 42,
+  "decision_tree_cv_accuracy_mean": 0.4635611066406437,
+  "decision_tree_cv_accuracy_std": 0.01036385651182027,
+  "majority_baseline_cv_accuracy_mean": 0.2712392707119814,
+  "global_majority_class_accuracy": 0.2712392829306313,
+  "fold_tree_accuracies": [
+    0.46830265848670755,
+    0.4676209952283572,
+    0.47885402455661663,
+    0.45020463847203274,
+    0.46248294679399726,
+    0.45020463847203274,
+    0.46725784447476126
+  ],
+  "fold_majority_accuracies": [
+    0.2713019768234492,
+    0.2713019768234492,
+    0.27148703956343795,
+    0.2708049113233288,
+    0.2708049113233288,
+    0.27148703956343795,
+    0.27148703956343795
+  ],
+  "note": "Interpolation artifacts from resizing to 256x256 were not tested."
+}

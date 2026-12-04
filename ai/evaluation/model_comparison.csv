@@ -1,0 +1,9 @@
+run_name,display_name,group,epochs,peak_lr,n_seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,seed_avg_accuracy,seed_avg_macro_f1,ece_single_mean,ece_seed_avg_before,ece_seed_avg_after,temp_seed_avg
+resnet50,"ResNet50 (12ep, 3e-4)",baseline,12,0.0003,1,0.935128,,0.908911,,0.935128,0.908911,0.098095,0.098095,0.015959,0.619491
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",baseline,12,0.0003,1,0.914424,,0.886591,,0.914424,0.886591,0.15921,0.15921,0.019062,0.453718
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",baseline,12,0.0003,3,0.961353,0.006325,0.950009,0.007631,0.963423,0.95396,0.092204,0.099853,0.01457,0.586477
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",recipe,15,0.0002,3,0.952611,0.007633,0.93606,0.012537,0.961353,0.95017,0.072839,0.081902,0.014877,0.595448
+ablation_plain_15ep,"Plain (15ep, 2e-4)",ablation,15,0.0002,3,0.959052,0.006947,0.944043,0.01002,0.967564,0.957557,0.091838,0.103907,0.015754,0.555613
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",ablation,15,0.0002,3,0.959742,0.009007,0.947022,0.015579,0.965493,0.955097,0.086473,0.095627,0.017774,0.559328
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",ablation,15,0.0002,3,0.956292,0.004595,0.942752,0.00786,0.959282,0.94656,0.092099,0.097038,0.015432,0.583617
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",ablation,15,0.0002,3,0.956062,0.002789,0.944907,0.005815,0.963423,0.956258,0.093008,0.104336,0.006484,0.578102

@@ -1,0 +1,25 @@
+run_name,display_name,leak_bin,count,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std
+resnet50,"ResNet50 (12ep, 3e-4)",low,165,0.957576,,0.776425,
+resnet50,"ResNet50 (12ep, 3e-4)",mid,663,0.921569,,0.798653,
+resnet50,"ResNet50 (12ep, 3e-4)",high,621,0.943639,,0.927214,
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",low,165,0.945455,,0.925806,
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",mid,663,0.891403,,0.761455,
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",high,621,0.930757,,0.901945,
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",low,165,0.981818,0.0,0.872458,0.092157
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",mid,663,0.94721,0.009175,0.846074,0.020204
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",high,621,0.971015,0.005806,0.963797,0.004203
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",low,165,0.977778,0.012616,0.918001,0.105922
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",mid,663,0.937154,0.011715,0.822021,0.034876
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",high,621,0.962426,0.003352,0.956604,0.004153
+ablation_plain_15ep,"Plain (15ep, 2e-4)",low,165,0.979798,0.013997,0.976059,0.016605
+ablation_plain_15ep,"Plain (15ep, 2e-4)",mid,663,0.942182,0.004608,0.836744,0.021337
+ablation_plain_15ep,"Plain (15ep, 2e-4)",high,621,0.971551,0.010353,0.960673,0.015729
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",low,165,0.987879,0.006061,0.930815,0.101307
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",mid,663,0.945701,0.010558,0.846329,0.036802
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",high,621,0.967257,0.009707,0.960909,0.008326
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",low,165,0.979798,0.009258,0.922012,0.090674
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",mid,663,0.940171,0.007592,0.827755,0.023355
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",high,621,0.967257,0.003719,0.960171,0.005514
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",low,165,0.987879,0.006061,0.933316,0.099888
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",mid,663,0.93816,0.011387,0.83188,0.03261
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",high,621,0.96672,0.004648,0.964209,0.004859

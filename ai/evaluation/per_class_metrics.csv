@@ -1,0 +1,49 @@
+run_name,display_name,class_name,support,low_support_flag,precision_mean,recall_mean,f1_mean,f1_std,ovr_roc_auc_mean
+resnet50,"ResNet50 (12ep, 3e-4)",Calculus,57,True,0.8,0.77193,0.785714,,0.973722
+resnet50,"ResNet50 (12ep, 3e-4)",Caries,363,False,0.928767,0.933884,0.931319,,0.991984
+resnet50,"ResNet50 (12ep, 3e-4)",Discoloration,285,False,0.947955,0.894737,0.920578,,0.992533
+resnet50,"ResNet50 (12ep, 3e-4)",Gingivitis,177,False,0.826291,0.99435,0.902564,,0.996202
+resnet50,"ResNet50 (12ep, 3e-4)",Hypodontia,169,False,0.973684,0.87574,0.922118,,0.981005
+resnet50,"ResNet50 (12ep, 3e-4)",Ulcer,398,False,0.994937,0.987437,0.991173,,0.99995
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",Calculus,57,True,0.676923,0.77193,0.721311,,0.984473
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",Caries,363,False,0.904494,0.887052,0.895688,,0.985419
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",Discoloration,285,False,0.874552,0.85614,0.865248,,0.98107
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",Gingivitis,177,False,0.88601,0.966102,0.924324,,0.995723
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",Hypodontia,169,False,0.986667,0.87574,0.9279,,0.985711
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",Ulcer,398,False,0.975369,0.994975,0.985075,,0.999785
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",Calculus,57,True,0.944066,0.877193,0.908688,0.018976,0.977133
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",Caries,363,False,0.923717,0.988062,0.954784,0.011994,0.993712
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",Discoloration,285,False,0.977487,0.91345,0.944328,0.014856,0.99227
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",Gingivitis,177,False,0.912387,1.0,0.954183,0.002572,0.997184
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",Hypodontia,169,False,1.0,0.885602,0.939328,0.001924,0.994167
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",Ulcer,398,False,0.99916,0.998325,0.998742,0.002179,0.999994
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",Calculus,57,True,0.939834,0.812866,0.87035,0.038125,0.979675
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",Caries,363,False,0.922108,0.96786,0.944391,0.010627,0.990254
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",Discoloration,285,False,0.973758,0.907602,0.93947,0.0055,0.988681
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",Gingivitis,177,False,0.863415,0.998117,0.925429,0.02434,0.998114
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",Hypodontia,169,False,0.997807,0.883629,0.937139,0.012159,0.995152
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",Ulcer,398,False,0.999165,1.0,0.999582,0.000725,1.0
+ablation_plain_15ep,"Plain (15ep, 2e-4)",Calculus,57,True,0.931893,0.807018,0.864714,0.040465,0.97594
+ablation_plain_15ep,"Plain (15ep, 2e-4)",Caries,363,False,0.919738,0.977043,0.947321,0.01267,0.989933
+ablation_plain_15ep,"Plain (15ep, 2e-4)",Discoloration,285,False,0.975136,0.91345,0.943257,0.004893,0.98919
+ablation_plain_15ep,"Plain (15ep, 2e-4)",Gingivitis,177,False,0.931572,0.998117,0.963668,0.007673,0.998552
+ablation_plain_15ep,"Plain (15ep, 2e-4)",Hypodontia,169,False,0.99177,0.913215,0.950664,0.006014,0.986272
+ablation_plain_15ep,"Plain (15ep, 2e-4)",Ulcer,398,False,0.99022,0.999162,0.99463,0.009301,0.999931
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",Calculus,57,True,0.935613,0.847953,0.888653,0.036814,0.982889
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",Caries,363,False,0.924328,0.974289,0.948573,0.003208,0.988146
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",Discoloration,285,False,0.976714,0.915789,0.94514,0.006523,0.987775
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",Gingivitis,177,False,0.909759,1.0,0.952215,0.029112,0.999005
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",Hypodontia,169,False,1.0,0.905325,0.950058,0.020046,0.992534
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",Ulcer,398,False,0.995846,0.999162,0.997496,0.0025,0.999997
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",Calculus,57,True,0.936009,0.853801,0.892961,0.026493,0.982662
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",Caries,363,False,0.920566,0.977961,0.948346,0.001143,0.992802
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",Discoloration,285,False,0.969502,0.911111,0.939203,0.007474,0.991334
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",Gingivitis,177,False,0.894,1.0,0.944018,0.005035,0.998448
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",Hypodontia,169,False,1.0,0.873767,0.932404,0.019034,0.993872
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",Ulcer,398,False,1.0,0.999162,0.999581,0.000726,1.0
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",Calculus,57,True,0.942497,0.865497,0.902117,0.030786,0.980624
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",Caries,363,False,0.935571,0.945822,0.940055,0.007302,0.995298
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",Discoloration,285,False,0.957811,0.932164,0.944261,0.005886,0.995245
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",Gingivitis,177,False,0.883859,1.0,0.938261,0.01182,0.998207
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",Hypodontia,169,False,0.995638,0.90138,0.946,0.01682,0.998943
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",Ulcer,398,False,0.998327,0.999162,0.998744,0.001257,0.999999

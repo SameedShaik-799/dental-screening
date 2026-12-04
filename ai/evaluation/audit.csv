@@ -1,0 +1,7 @@
+class_idx,class_name,raw_images,raw_images_with_phash_near_dup,raw_phash_near_dup_share,images_after_md5,removed_in_md5_dedup,images_with_phash_near_dup,phash_near_dup_share
+0,Calculus,1296,1123,0.866512,449,847,231,0.514477
+1,Caries,2601,71,0.027297,2573,28,30,0.01166
+2,Discoloration,2017,33,0.016361,2007,10,16,0.007972
+3,Gingivitis,2349,1877,0.799063,1236,1113,639,0.51699
+4,Hypodontia,1251,683,0.545963,1215,36,643,0.529218
+5,Ulcer,2806,84,0.029936,2784,22,45,0.016164

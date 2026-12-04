@@ -1,0 +1,10 @@
+{
+  "temperature": 0.621921,
+  "fitted_on": "validation_split_only",
+  "selected_seed": 1,
+  "ece_before": 0.064881,
+  "ece_after": 0.026544,
+  "seed_avg_temperature": 0.595448,
+  "seed_avg_ece_before": 0.081902,
+  "seed_avg_ece_after": 0.014877
+}

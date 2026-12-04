@@ -1,0 +1,9 @@
+run_name,display_name,ece_single_seed_mean,ece_seed_avg_before,ece_seed_avg_after,temperature_val_fit
+resnet50,"ResNet50 (12ep, 3e-4)",0.098095,0.098095,0.015959,0.619491
+efficientnet_b2,"EfficientNet-B2 (12ep, 3e-4)",0.15921,0.15921,0.019062,0.453718
+convnext_tiny_plain_12ep,"ConvNeXt-Tiny Plain (12ep, 3e-4)",0.092204,0.099853,0.01457,0.586477
+convnext_tiny_recipe,"ConvNeXt-Tiny Recipe (15ep, 2e-4)",0.072839,0.081902,0.014877,0.595448
+ablation_plain_15ep,"Plain (15ep, 2e-4)",0.091838,0.103907,0.015754,0.555613
+ablation_ema_only,"+EMA Only (15ep, 2e-4)",0.086473,0.095627,0.017774,0.559328
+ablation_cutmix_only,"+CutMix Only (15ep, 2e-4)",0.092099,0.097038,0.015432,0.583617
+ablation_droppath_only,"+StochDepth Only (15ep, 2e-4)",0.093008,0.104336,0.006484,0.578102

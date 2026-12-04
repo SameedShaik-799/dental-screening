@@ -1,0 +1,56 @@
+# Environments & secrets
+.env
+.env.*
+!.env.example
+guide.md
+demo_samples/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+
+# Datasets, embeddings, caches, checkpoints (keep out of Git per SRS Section 15)
+ai/dataset/raw/
+ai/dataset/cache_256/
+ai/dataset/embeddings.npy
+ai/dataset/embeddings_index.csv
+ai/dataset/clean_md5_manifest.csv
+ai/embeddings/*.npy
+ai/splits/*.csv
+ai/evaluation/test_train_leak_sample.csv
+ai/evaluation/leak_sample_pairs.png
+ai/checkpoints/
+!ai/checkpoints/
+ai/checkpoints/*
+!ai/checkpoints/deployed/
+ai/checkpoints/deployed/*
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Backend local uploads / private storage
+backend/storage/
+backend/uploads/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.pytest_cache/
+backend/.pytest-tmp/
+.matplotlib-cache/
+.coverage
+htmlcov/
+!ai/checkpoints/deployed/convnext_recipe.pt
+!ai/checkpoints/deployed/label_map.json
+!ai/checkpoints/deployed/training_config.json
+!ai/checkpoints/deployed/temperature.json
+!ai/checkpoints/deployed/model_version.txt

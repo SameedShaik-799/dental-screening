@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: dental-screening-api
+    runtime: python
+    rootDir: .
+    buildCommand: git lfs install --local && git lfs pull && pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend -w 1 -b 0.0.0.0:$PORT wsgi:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: FLASK_ENV
+        value: production
+      - key: USE_MONGOMOCK
+        value: "true"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REQUIRE_MODEL
+        value: "true"
+      - key: MODEL_ARTIFACTS_DIR
+        value: ../ai/checkpoints/deployed
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.60"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        generateValue: true

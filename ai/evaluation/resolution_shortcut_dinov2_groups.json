@@ -1,0 +1,32 @@
+{
+  "manifest_csv": "ai\\splits\\all_cleaned_grouped.csv",
+  "n_images": 10091,
+  "group_col": "group_id",
+  "n_groups": 2537,
+  "max_depth": 5,
+  "n_splits": 7,
+  "seed": 42,
+  "decision_tree_cv_accuracy_mean": 0.4390601938017255,
+  "decision_tree_cv_accuracy_std": 0.04187342079220597,
+  "majority_baseline_cv_accuracy_mean": 0.2758920382572611,
+  "global_majority_class_accuracy": 0.27588940640174414,
+  "fold_tree_accuracies": [
+    0.44237405106970323,
+    0.4127866574009729,
+    0.502770083102493,
+    0.4463667820069204,
+    0.45479833101529904,
+    0.3657858136300417,
+    0.4485396383866481
+  ],
+  "fold_majority_accuracies": [
+    0.274672187715666,
+    0.27658095899930507,
+    0.27493074792243766,
+    0.27474048442906573,
+    0.2767732962447844,
+    0.2767732962447844,
+    0.2767732962447844
+  ],
+  "note": "Interpolation artifacts from resizing to 256x256 were not tested."
+}

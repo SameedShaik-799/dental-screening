@@ -1,0 +1,372 @@
+{
+  "seed": 42,
+  "n_folds": 7,
+  "test_fold": 0,
+  "val_fold": 1,
+  "dinov2_conflict_audit": {
+    "similarity_threshold": 0.95,
+    "input_images": 10264,
+    "conflict_pairs_found": 302,
+    "images_removed": 173,
+    "remaining_images": 10091,
+    "sample_conflict_pairs": [
+      {
+        "image_id_a": 84,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1197).jpg",
+        "image_id_b": 1122,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_3579.jpeg",
+        "similarity": 0.9601222276687622
+      },
+      {
+        "image_id_a": 84,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1197).jpg",
+        "image_id_b": 2000,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_6903.jpeg",
+        "similarity": 0.9591723680496216
+      },
+      {
+        "image_id_a": 84,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1197).jpg",
+        "image_id_b": 2909,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries orignal data set/done/183.jpg",
+        "similarity": 0.971891462802887
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 579,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_1478.jpeg",
+        "similarity": 0.9550740718841553
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 869,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_2580.jpeg",
+        "similarity": 0.9591310024261475
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1028,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_3236.jpeg",
+        "similarity": 0.9547106027603149
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1290,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_421.jpeg",
+        "similarity": 0.955750584602356
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1328,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_4321.jpeg",
+        "similarity": 0.9646079540252686
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1342,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_4356.jpeg",
+        "similarity": 0.964863121509552
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1459,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_4811.jpeg",
+        "similarity": 0.970328152179718
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1602,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_5395.jpeg",
+        "similarity": 0.9540737271308899
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1827,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_6277.jpeg",
+        "similarity": 0.9603720903396606
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1848,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_6348.jpeg",
+        "similarity": 0.95102459192276
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1912,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_6589.jpeg",
+        "similarity": 0.9500797390937805
+      },
+      {
+        "image_id_a": 99,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1234).jpg",
+        "image_id_b": 1957,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_6759.jpeg",
+        "similarity": 0.9550330638885498
+      },
+      {
+        "image_id_a": 107,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1265).jpg",
+        "image_id_b": 2224,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_7733.jpeg",
+        "similarity": 0.9608017206192017
+      },
+      {
+        "image_id_a": 107,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(1265).jpg",
+        "image_id_b": 2467,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_8598.jpeg",
+        "similarity": 0.9691182374954224
+      },
+      {
+        "image_id_a": 142,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(189).jpg",
+        "image_id_b": 2909,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries orignal data set/done/183.jpg",
+        "similarity": 0.9597728252410889
+      },
+      {
+        "image_id_a": 159,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(226).jpg",
+        "image_id_b": 869,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_2580.jpeg",
+        "similarity": 0.9508472681045532
+      },
+      {
+        "image_id_a": 159,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(226).jpg",
+        "image_id_b": 1459,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_4811.jpeg",
+        "similarity": 0.9609861969947815
+      },
+      {
+        "image_id_a": 168,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(257).jpg",
+        "image_id_b": 2224,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_7733.jpeg",
+        "similarity": 0.9532333612442017
+      },
+      {
+        "image_id_a": 168,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(257).jpg",
+        "image_id_b": 2354,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_8226.jpeg",
+        "similarity": 0.9533440470695496
+      },
+      {
+        "image_id_a": 168,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(257).jpg",
+        "image_id_b": 2467,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_8598.jpeg",
+        "similarity": 0.9616168737411499
+      },
+      {
+        "image_id_a": 202,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(333).jpg",
+        "image_id_b": 2909,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries orignal data set/done/183.jpg",
+        "similarity": 0.9597997069358826
+      },
+      {
+        "image_id_a": 219,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(370).jpg",
+        "image_id_b": 1459,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_4811.jpeg",
+        "similarity": 0.950769305229187
+      },
+      {
+        "image_id_a": 274,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(50).jpg",
+        "image_id_b": 2913,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries orignal data set/done/187.jpg",
+        "similarity": 0.9516011476516724
+      },
+      {
+        "image_id_a": 317,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(621).jpg",
+        "image_id_b": 1001,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_3091.jpeg",
+        "similarity": 0.9539940357208252
+      },
+      {
+        "image_id_a": 317,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(621).jpg",
+        "image_id_b": 1122,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_3579.jpeg",
+        "similarity": 0.9579480886459351
+      },
+      {
+        "image_id_a": 317,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(621).jpg",
+        "image_id_b": 2000,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries augmented data set/preview/caries_0_6903.jpeg",
+        "similarity": 0.960223376750946
+      },
+      {
+        "image_id_a": 317,
+        "class_a": "Calculus",
+        "rel_path_a": "Calculus/Calculus/(621).jpg",
+        "image_id_b": 2909,
+        "class_b": "Caries",
+        "rel_path_b": "Data caries/Data caries/caries orignal data set/done/183.jpg",
+        "similarity": 0.9787564873695374
+      }
+    ]
+  },
+  "clustering": {
+    "linkage": "average",
+    "similarity_threshold": 0.88,
+    "distance_threshold": 0.12,
+    "total_groups": 2537,
+    "largest_group_size": 181,
+    "median_group_size": 2.0,
+    "singleton_groups": 1194,
+    "per_class_groups": {
+      "Calculus": {
+        "images": 403,
+        "groups": 100,
+        "largest_group": 23
+      },
+      "Caries": {
+        "images": 2539,
+        "groups": 559,
+        "largest_group": 51
+      },
+      "Discoloration": {
+        "images": 1993,
+        "groups": 453,
+        "largest_group": 45
+      },
+      "Gingivitis": {
+        "images": 1166,
+        "groups": 160,
+        "largest_group": 177
+      },
+      "Hypodontia": {
+        "images": 1206,
+        "groups": 178,
+        "largest_group": 181
+      },
+      "Ulcer": {
+        "images": 2784,
+        "groups": 1087,
+        "largest_group": 33
+      }
+    }
+  },
+  "subset_class_counts": {
+    "train": {
+      "Calculus": 288,
+      "Caries": 1813,
+      "Discoloration": 1423,
+      "Gingivitis": 824,
+      "Hypodontia": 867,
+      "Ulcer": 1988,
+      "total": 7203
+    },
+    "val": {
+      "Calculus": 58,
+      "Caries": 363,
+      "Discoloration": 285,
+      "Gingivitis": 165,
+      "Hypodontia": 170,
+      "Ulcer": 398,
+      "total": 1439
+    },
+    "test": {
+      "Calculus": 57,
+      "Caries": 363,
+      "Discoloration": 285,
+      "Gingivitis": 177,
+      "Hypodontia": 169,
+      "Ulcer": 398,
+      "total": 1449
+    }
+  },
+  "leak_bin_counts": {
+    "val": {
+      "low": 160,
+      "mid": 646,
+      "high": 633
+    },
+    "test": {
+      "low": 165,
+      "mid": 663,
+      "high": 621
+    }
+  },
+  "test_any_train_sim_ge_095_share": 0.011732,
+  "test_any_train_sim_ge_095_count": 17,
+  "test_same_train_sim_ge_092_share": 0.184955,
+  "test_same_train_sim_ge_090_share": 0.428571,
+  "leak_sample_085_093_count": 1164
+}

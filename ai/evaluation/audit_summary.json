@@ -1,0 +1,387 @@
+{
+  "dataset_dir": "ai/dataset/raw",
+  "folder_mapping": {
+    "Calculus": "Calculus",
+    "Data caries": "Caries",
+    "Tooth Discoloration": "Discoloration",
+    "Gingivitis": "Gingivitis",
+    "hypodontia": "Hypodontia",
+    "Mouth Ulcer": "Ulcer"
+  },
+  "corrupt_images_count": 0,
+  "corrupt_images": [],
+  "raw_class_counts": {
+    "Calculus": 1296,
+    "Caries": 2601,
+    "Discoloration": 2017,
+    "Gingivitis": 2349,
+    "Hypodontia": 1251,
+    "Ulcer": 2806
+  },
+  "md5_audit": {
+    "total_raw_images": 12320,
+    "unique_md5_hashes": 10656,
+    "total_redundant_copies_beyond_unique": 1664,
+    "cross_class_exact_md5_hashes": 392,
+    "cross_class_exact_images_removed": 1510,
+    "same_class_exact_duplicate_groups": 383,
+    "same_class_redundant_copies_removed": 546,
+    "remaining_after_md5_dedup": 10264
+  },
+  "phash_audit_raw": {
+    "hamming_threshold": 6,
+    "images_with_near_duplicate": 3871,
+    "total_near_duplicate_pairs": 14135,
+    "same_class_near_duplicate_pairs": 9471,
+    "cross_class_near_duplicate_pairs": 4664,
+    "sample_cross_class_pairs": [
+      {
+        "idx_a": 0,
+        "idx_b": 5214,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(2169).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 5217,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(2171).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 5527,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(351).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 5529,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(353).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 5816,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(611).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 6
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 5818,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(613).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 6
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 6180,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(94).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 0,
+        "idx_b": 6202,
+        "path_a": "Calculus/Calculus/(1).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(96).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 4271,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(132).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 4737,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(174).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 5254,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(2204).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 5300,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(2246).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 5568,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(389).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 2
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 5616,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(431).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 2
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 5857,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(649).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 1,
+        "idx_b": 5904,
+        "path_a": "Calculus/Calculus/(10).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(691).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 2,
+        "idx_b": 4137,
+        "path_a": "Calculus/Calculus/(100).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(12).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 2,
+        "idx_b": 5123,
+        "path_a": "Calculus/Calculus/(100).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(2087).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 2,
+        "idx_b": 5435,
+        "path_a": "Calculus/Calculus/(100).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(269).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 2,
+        "idx_b": 5724,
+        "path_a": "Calculus/Calculus/(100).jpg",
+        "class_a": "Calculus",
+        "path_b": "Gingivitis/Gingivitis/(529).jpg",
+        "class_b": "Gingivitis",
+        "hamming_dist": 4
+      }
+    ]
+  },
+  "phash_audit": {
+    "hamming_threshold": 6,
+    "images_with_near_duplicate": 1604,
+    "total_near_duplicate_pairs": 2364,
+    "same_class_near_duplicate_pairs": 2354,
+    "cross_class_near_duplicate_pairs": 10,
+    "sample_cross_class_pairs": [
+      {
+        "idx_a": 85,
+        "idx_b": 7100,
+        "path_a": "Calculus/Calculus/(1198).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/153.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 85,
+        "idx_b": 7130,
+        "path_a": "Calculus/Calculus/(1198).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/2.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 143,
+        "idx_b": 7100,
+        "path_a": "Calculus/Calculus/(190).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/153.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 143,
+        "idx_b": 7130,
+        "path_a": "Calculus/Calculus/(190).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/2.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 203,
+        "idx_b": 7100,
+        "path_a": "Calculus/Calculus/(334).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/153.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 203,
+        "idx_b": 7130,
+        "path_a": "Calculus/Calculus/(334).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/2.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 4
+      },
+      {
+        "idx_a": 245,
+        "idx_b": 7100,
+        "path_a": "Calculus/Calculus/(46).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/153.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 245,
+        "idx_b": 7130,
+        "path_a": "Calculus/Calculus/(46).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/2.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 0
+      },
+      {
+        "idx_a": 262,
+        "idx_b": 7100,
+        "path_a": "Calculus/Calculus/(478).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/153.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 6
+      },
+      {
+        "idx_a": 262,
+        "idx_b": 7130,
+        "path_a": "Calculus/Calculus/(478).jpg",
+        "class_a": "Calculus",
+        "path_b": "Tooth Discoloration/Tooth Discoloration/tooth discoloration original dataset/tooth discoloration original dataset/2.jpg",
+        "class_b": "Discoloration",
+        "hamming_dist": 6
+      }
+    ]
+  },
+  "per_class_audit": [
+    {
+      "class_idx": 0,
+      "class_name": "Calculus",
+      "raw_images": 1296,
+      "raw_images_with_phash_near_dup": 1123,
+      "raw_phash_near_dup_share": 0.866512,
+      "images_after_md5": 449,
+      "removed_in_md5_dedup": 847,
+      "images_with_phash_near_dup": 231,
+      "phash_near_dup_share": 0.514477
+    },
+    {
+      "class_idx": 1,
+      "class_name": "Caries",
+      "raw_images": 2601,
+      "raw_images_with_phash_near_dup": 71,
+      "raw_phash_near_dup_share": 0.027297,
+      "images_after_md5": 2573,
+      "removed_in_md5_dedup": 28,
+      "images_with_phash_near_dup": 30,
+      "phash_near_dup_share": 0.01166
+    },
+    {
+      "class_idx": 2,
+      "class_name": "Discoloration",
+      "raw_images": 2017,
+      "raw_images_with_phash_near_dup": 33,
+      "raw_phash_near_dup_share": 0.016361,
+      "images_after_md5": 2007,
+      "removed_in_md5_dedup": 10,
+      "images_with_phash_near_dup": 16,
+      "phash_near_dup_share": 0.007972
+    },
+    {
+      "class_idx": 3,
+      "class_name": "Gingivitis",
+      "raw_images": 2349,
+      "raw_images_with_phash_near_dup": 1877,
+      "raw_phash_near_dup_share": 0.799063,
+      "images_after_md5": 1236,
+      "removed_in_md5_dedup": 1113,
+      "images_with_phash_near_dup": 639,
+      "phash_near_dup_share": 0.51699
+    },
+    {
+      "class_idx": 4,
+      "class_name": "Hypodontia",
+      "raw_images": 1251,
+      "raw_images_with_phash_near_dup": 683,
+      "raw_phash_near_dup_share": 0.545963,
+      "images_after_md5": 1215,
+      "removed_in_md5_dedup": 36,
+      "images_with_phash_near_dup": 643,
+      "phash_near_dup_share": 0.529218
+    },
+    {
+      "class_idx": 5,
+      "class_name": "Ulcer",
+      "raw_images": 2806,
+      "raw_images_with_phash_near_dup": 84,
+      "raw_phash_near_dup_share": 0.029936,
+      "images_after_md5": 2784,
+      "removed_in_md5_dedup": 22,
+      "images_with_phash_near_dup": 45,
+      "phash_near_dup_share": 0.016164
+    }
+  ]
+}
