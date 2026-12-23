@@ -107,7 +107,7 @@ Tests use an in-memory database and a fake predictor. They cover registration, l
 
 The latest Vercel backend setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYMENT.md). It deploys this Flask API as a Vercel Python Function, uses a MongoDB connection for persistent accounts and screening records, and uses a private Vercel Blob store for uploaded images. The Vercel frontend remains a separate project with root directory `frontend`.
 
-The earlier Render setup remains in `render.yaml`; the Render Free instance previously ran out of memory while loading the model. Do not point the public frontend at that failed service. `.env` and `guide.md` are excluded from Git; never publish credentials.
+The earlier Render setup remains in `render.yaml`; the Render Free instance previously ran out of memory while loading the model. Do not point the public frontend at that failed service. See [`GUIDE.md`](GUIDE.md) for the current deployment overview and setup instructions. The `.env` file is excluded from Git; never publish credentials.
 
 ## Disclaimer
 
