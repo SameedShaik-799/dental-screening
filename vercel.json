@@ -3,7 +3,8 @@
   "functions": {
     "backend/wsgi.py": {
       "maxDuration": 300,
-      "excludeFiles": "{backend/tests/**,backend/.pytest-tmp/**,ai/dataset/**,ai/notebooks/**,ai/training/**,ai/audit/**,ai/embeddings/**,ai/splits/**,ai/evaluation/**,docs/**,demo_samples/**}"
+      "excludeFiles": "{backend/tests/**,backend/.pytest-tmp/**,ai/dataset/**,ai/notebooks/**,ai/training/**,ai/audit/**,ai/embeddings/**,ai/splits/**,ai/evaluation/**,ai/checkpoints/deployed/convnext_recipe.pt,docs/**,demo_samples/**}",
+      "includeFiles": "ai/checkpoints/deployed/{convnext_recipe.onnx,label_map.json,training_config.json,temperature.json,model_version.txt}"
     }
   }
 }

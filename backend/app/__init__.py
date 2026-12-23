@@ -28,7 +28,7 @@ def create_app(settings: Settings | None = None) -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = settings.max_upload_mb * 1024 * 1024
     storage = resolve_backend_path(settings.image_storage_dir)
     if not uses_vercel_blob():
-        if os.environ.get("VERCEL"):
+        if os.environ.get("VERCEL") and os.name != "nt":
             storage = Path("/tmp/oral-screen-images")
         storage.mkdir(parents=True, exist_ok=True)
     app.config["IMAGE_STORAGE_DIR"] = str(storage)
@@ -54,19 +54,32 @@ def create_app(settings: Settings | None = None) -> Flask:
     app.config["PREDICTOR"] = None
     app.config["MODEL_VERSION"] = None
     if settings.require_model:
-        from ai.inference.predictor import DentalScreeningPredictor
-
         artifacts = resolve_backend_path(settings.model_artifacts_dir)
         try:
-            predictor = DentalScreeningPredictor(
-                artifacts,
-                confidence_threshold=settings.confidence_threshold,
-            )
+            model_format = os.environ.get(
+                "MODEL_FORMAT", "onnx" if os.environ.get("VERCEL") else "torch"
+            ).strip().lower()
+            if model_format == "onnx":
+                from ai.inference.onnx_predictor import OnnxDentalScreeningPredictor
+
+                predictor = OnnxDentalScreeningPredictor(
+                    artifacts,
+                    confidence_threshold=settings.confidence_threshold,
+                )
+            elif model_format == "torch":
+                from ai.inference.predictor import DentalScreeningPredictor
+
+                predictor = DentalScreeningPredictor(
+                    artifacts,
+                    confidence_threshold=settings.confidence_threshold,
+                )
+            else:
+                raise ValueError("MODEL_FORMAT must be 'onnx' or 'torch'.")
         except FileNotFoundError as exc:
             raise RuntimeError(
                 f"Model artifacts are missing. {exc} "
-                "Train with ai/training/run_all_experiments.py and export with "
-                "ai/evaluation/evaluate_all.py, or set REQUIRE_MODEL=false to boot without inference."
+                "Create the deployed ONNX artifact with ai.inference.export_onnx, "
+                "or set REQUIRE_MODEL=false to boot without inference."
             ) from exc
         app.config["PREDICTOR"] = predictor
         app.config["MODEL_VERSION"] = predictor.model_version

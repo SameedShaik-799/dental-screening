@@ -63,6 +63,8 @@ def predict():
         return error(str(exc), 400)
 
     include_gradcam = request.args.get("gradcam", "").lower() in {"1", "true", "yes"}
+    if include_gradcam and not getattr(predictor, "supports_gradcam", True):
+        return error("Grad-CAM is unavailable in this lightweight model deployment.", 501)
     try:
         with _infer_lock:
             result = predictor.predict(image)
@@ -174,6 +176,8 @@ def gradcam(screening_id: str):
     predictor = _predictor()
     if predictor is None:
         return error("The screening model is not loaded.", 503)
+    if not getattr(predictor, "supports_gradcam", True):
+        return error("Grad-CAM is unavailable in this lightweight model deployment.", 501)
     oid = parse_object_id(screening_id)
     if oid is None:
         return error("Screening not found.", 404)

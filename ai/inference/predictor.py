@@ -19,11 +19,7 @@ from torchvision import transforms
 
 from ai.models.factory import create_screening_model
 from ai.utils.checkpoints import load_torch_checkpoint
-
-SCREENING_DISCLAIMER = (
-    "Screening aid only, not a diagnosis; consult a dentist. "
-    "This tool does not replace a clinical examination."
-)
+from ai.inference.constants import SCREENING_DISCLAIMER
 
 
 class DentalScreeningPredictor:

@@ -11,9 +11,9 @@ You need:
 1. Your GitHub repository connected to Vercel.
 2. A MongoDB database and its connection string. The current code expects MongoDB; MongoDB Atlas is one hosted option. If you do not want MongoDB, the backend must be migrated to another database before this setup can work.
 3. A private Vercel Blob store for dental images.
-4. The deployed model checkpoint in Git LFS. Vercel must be configured to download Git LFS files.
+4. The ONNX model artifact in Git LFS. Vercel must be configured to download Git LFS files.
 
-Vercel's normal Python function bundle limit is 500 MB. PyTorch and the model can exceed that limit. If Vercel reports a bundle-size error, enable Large Functions for the backend project if your Vercel account is eligible. Vercel Hobby functions have 2 GB of memory; the model still needs to fit within the function's memory while it is loaded. Vercel's current function limits and account eligibility apply.
+The Vercel build initially exceeded the standard 500 MB function limit because of PyTorch. The backend now uses ONNX Runtime for Vercel and the Vercel config includes the ONNX artifact while excluding the PyTorch checkpoint. The original `.pt` file remains for training and local development. Grad-CAM is not available in the lightweight Vercel deployment.
 
 ## A. Push the prepared files to GitHub
 
@@ -21,8 +21,8 @@ Open Command Prompt in the `dental-screening` folder and run:
 
 ```bat
 git status
-git add PROJECT_OVERVIEW.md VERCEL_DEPLOYMENT.md README.md pyproject.toml requirements.txt vercel.json backend/wsgi.py backend/app/__init__.py backend/app/routes/predict.py backend/app/services/image_storage.py backend/app/services/screening.py
-git commit -m "Prepare Flask backend for Vercel"
+git add .gitattributes .gitignore PROJECT_OVERVIEW.md VERCEL_DEPLOYMENT.md README.md pyproject.toml requirements.txt vercel.json ai/requirements.txt ai/inference/constants.py ai/inference/export_onnx.py ai/inference/onnx_predictor.py ai/checkpoints/deployed/convnext_recipe.onnx backend/requirements.txt backend/wsgi.py backend/app/__init__.py backend/app/routes/predict.py backend/app/services/image_storage.py backend/app/services/screening.py
+git commit -m "Use lightweight ONNX inference on Vercel"
 git push origin main
 ```
 
@@ -43,7 +43,7 @@ The backend checks image ownership before reading or deleting a private image. D
 2. Name the project something like `dental-screening-api`.
 3. Set **Root Directory** to the repository root (`./`). Do not choose `backend` because the model files are in the sibling `ai` folder.
 4. Use the **Other** framework preset if Vercel asks. Leave the build and output directory fields empty.
-5. Before deploying, open the project's **Settings → Git** and enable **Git LFS** support. The model checkpoint is stored with Git LFS.
+5. Before deploying, open the project's **Settings → Git** and enable **Git LFS** support. The ONNX model is stored with Git LFS.
 6. Add the environment variables below under **Settings → Environment Variables**. Select Production and Preview as needed.
 
 ### Environment variables
@@ -70,7 +70,7 @@ Do not put any of these secret values in GitHub or in this file. The `BLOB_READ_
 
 7. Select **Deploy**. Vercel should detect the Python/Flask entry point from the root `pyproject.toml` and install the root `requirements.txt`.
 8. If Vercel reports a missing model file, open **Settings → Git**, confirm Git LFS is enabled, then redeploy.
-9. If Vercel reports the Python bundle is over 500 MB, open **Settings → Environment Variables**, add `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`, and redeploy. This option is available only on eligible Vercel configurations. If the project is not eligible, the Torch model needs a smaller inference runtime or another host with suitable limits.
+9. If Vercel still reports the Python bundle is over 500 MB, send me the full build error. The new function bundle should not include PyTorch or the `.pt` checkpoint.
 10. Copy the backend's production URL from the Vercel project page. Open `<backend-url>/api/health`. The response should show `"success": true`, `"database": true`, and `"model_loaded": true`.
 
 The configured administrator account is created in MongoDB when the API starts. Set the email and password environment variables before the first deployment. If you change the admin password later, update the existing admin account using the backend's `backend/scripts/create_admin.py` script with the same MongoDB connection string and new password.

@@ -31,7 +31,8 @@ The classifier predicts one of six image labels: **Calculus, Caries, Discolorati
 | Backend API | Python, Flask 3, Flask-CORS, Flask-Limiter | HTTP API, cross-origin access, request limits |
 | Authentication | PyJWT, bcrypt | Signed access tokens and password hashing |
 | Image handling | Pillow, NumPy | Image decoding, validation, and preprocessing |
-| Machine learning/inference | PyTorch, Torchvision, timm | Load and run the trained ConvNeXt model |
+| Machine learning/training | PyTorch, Torchvision, timm | Train/evaluate ConvNeXt and export the saved weights |
+| Vercel model inference | ONNX Runtime, NumPy, Pillow | Run the exported ConvNeXt model without bundling PyTorch |
 | Persistent database option | PyMongo / MongoDB | User and screening records when configured with a MongoDB URI |
 | Local/demo database option | mongomock | In-memory MongoDB-compatible data for local demos/tests; data is temporary |
 | Vercel image storage | Vercel Blob Python SDK | Private persistent image storage for a Vercel deployment |
@@ -44,7 +45,7 @@ The exact Python dependency pins/ranges are in `backend/requirements.txt` and `a
 
 ## 4. AI model used
 
-The deployed inference artifact is **ConvNeXt-Tiny-Recipe**, implemented with the `convnext_tiny` architecture through `timm` and PyTorch. It is a six-class image classifier. The model is not an external hosted AI API: the Flask backend loads the local checkpoint and performs inference on the backend machine.
+The trained model is **ConvNeXt-Tiny-Recipe**, implemented with the `convnext_tiny` architecture through `timm` and PyTorch. It is a six-class image classifier. Vercel deployments load an ONNX export of these same trained weights through ONNX Runtime, avoiding PyTorch in the serverless function. Local development and training can continue to use the original PyTorch checkpoint.
 
 ### Model configuration in the checked-in deployment metadata
 
@@ -58,7 +59,8 @@ The deployed inference artifact is **ConvNeXt-Tiny-Recipe**, implemented with th
 - Selected training seed: `1`; best epoch in saved metadata: `9`
 - Validation-fitted temperature scaling: temperature `0.621921`
 - Low-confidence warning threshold: `0.60`
-- Main checkpoint: `ai/checkpoints/deployed/convnext_recipe.pt` (about 111 MB)
+- Main training checkpoint: `ai/checkpoints/deployed/convnext_recipe.pt` (about 111 MB)
+- Vercel inference artifact: `ai/checkpoints/deployed/convnext_recipe.onnx` (about 111 MB)
 - Supporting files: `training_config.json`, `temperature.json`, `label_map.json`, and `model_version.txt` in the same deployed-checkpoint directory
 
 The predictor validates and preprocesses an uploaded image, runs the model, applies the saved temperature calibration to its scores, and returns class probabilities and a screening result. Low confidence should be interpreted as uncertainty, not reassurance that no condition exists.
@@ -131,6 +133,7 @@ If the model checkpoint is absent, the backend cannot perform model inference. C
 - **Frontend:** the Vercel site URL above has been reported as deployed.
 - **Backend:** Render successfully built the dependencies and started Gunicorn in an earlier attempt, but subsequent logs showed an out-of-memory crash on the Free instance. A browser message such as “Failed to fetch” means the frontend could not reach a working API; a live frontend alone does not make login or screening work.
 - **Vercel backend preparation:** root Python/Vercel configuration and private Blob support are now in the working folder. The backend is not deployed yet. It still needs a MongoDB connection, a connected private Blob store, Vercel environment variables, Git LFS enabled, and a successful Vercel build/runtime check. See `VERCEL_DEPLOYMENT.md`.
+- **Vercel bundle adjustment:** the first Vercel build exceeded the 500 MB function limit because of PyTorch. The inference code now uses ONNX Runtime on Vercel and excludes the PyTorch checkpoint from the function bundle. Grad-CAM remains available in the PyTorch version but is disabled in the lightweight Vercel runtime.
 - **Database:** `mongomock` mode is temporary, not persistent production storage. A permanent shared account/history database must be configured before relying on deployed registration and screening records.
 - **AWS:** a serverless AWS design (for example API Gateway + Lambda, with persistent database and image storage) is only a proposed alternative in the conversation. This repository has not been migrated to or configured for that AWS architecture. Creating an AWS account alone does not deploy the application, and cloud services may incur charges.
 - Therefore, do not claim the full app is production-ready or that deployed login/screening is working until the backend is reachable, model memory fits the chosen runtime, CORS/API URL are configured, and persistent data/image storage is selected and verified.

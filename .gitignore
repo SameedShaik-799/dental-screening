@@ -50,6 +50,7 @@ backend/.pytest-tmp/
 .coverage
 htmlcov/
 !ai/checkpoints/deployed/convnext_recipe.pt
+!ai/checkpoints/deployed/convnext_recipe.onnx
 !ai/checkpoints/deployed/label_map.json
 !ai/checkpoints/deployed/training_config.json
 !ai/checkpoints/deployed/temperature.json
