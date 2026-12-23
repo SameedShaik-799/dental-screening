@@ -9,16 +9,11 @@ from typing import Any
 from bson import ObjectId
 
 from app.services.database import screening_for_owner
+from app.services.image_storage import delete_image
 
 
 def delete_image_file(storage_dir: Path, image_ref: str | None) -> None:
-    if not image_ref:
-        return
-    path = (storage_dir / image_ref).resolve()
-    if storage_dir.resolve() not in path.parents:
-        return
-    if path.exists() and path.is_file():
-        path.unlink()
+    delete_image(storage_dir, image_ref)
 
 
 def user_dashboard(screenings: list[dict[str, Any]]) -> dict[str, Any]:

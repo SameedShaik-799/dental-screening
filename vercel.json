@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "backend/wsgi.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{backend/tests/**,backend/.pytest-tmp/**,ai/dataset/**,ai/notebooks/**,ai/training/**,ai/audit/**,ai/embeddings/**,ai/splits/**,ai/evaluation/**,docs/**,demo_samples/**}"
+    }
+  }
+}

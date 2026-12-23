@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 
 from flask import Flask, jsonify
@@ -12,6 +13,7 @@ from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 
 from app.config.settings import Settings, load_settings, resolve_backend_path
 from app.extensions import limiter
+from app.services.image_storage import uses_vercel_blob
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
@@ -25,7 +27,10 @@ def create_app(settings: Settings | None = None) -> Flask:
     app.config["SECRET_KEY"] = settings.secret_key
     app.config["MAX_CONTENT_LENGTH"] = settings.max_upload_mb * 1024 * 1024
     storage = resolve_backend_path(settings.image_storage_dir)
-    storage.mkdir(parents=True, exist_ok=True)
+    if not uses_vercel_blob():
+        if os.environ.get("VERCEL"):
+            storage = Path("/tmp/oral-screen-images")
+        storage.mkdir(parents=True, exist_ok=True)
     app.config["IMAGE_STORAGE_DIR"] = str(storage)
 
     origins = [origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()]
@@ -41,11 +46,10 @@ def create_app(settings: Settings | None = None) -> Flask:
     except Exception as exc:
         raise RuntimeError(f"Database connection failed: {exc}") from exc
 
-    # mongomock is process-local, so seed the configured demo admin in the
-    # same process that serves requests. Never do this for the test app or a
-    # persistent MongoDB deployment.
-    if settings.use_mongomock and settings.flask_env != "testing":
-        _seed_demo_admin(app.config["DB"], settings)
+    # Seed the configured administrator once in the selected database. This
+    # works with both local mongomock and persistent MongoDB on serverless.
+    if settings.flask_env != "testing":
+        _seed_configured_admin(app.config["DB"], settings)
 
     app.config["PREDICTOR"] = None
     app.config["MODEL_VERSION"] = None
@@ -125,7 +129,7 @@ def create_app(settings: Settings | None = None) -> Flask:
     return app
 
 
-def _seed_demo_admin(db, settings: Settings) -> None:
+def _seed_configured_admin(db, settings: Settings) -> None:
     email = settings.admin_email.strip().lower()
     password = settings.admin_password
     if not email and not password:
@@ -138,17 +142,20 @@ def _seed_demo_admin(db, settings: Settings) -> None:
         raise RuntimeError(
             "Demo mode requires a valid ADMIN_EMAIL and an ADMIN_PASSWORD of at least 8 characters."
         )
-    if db.users.find_one({"email": email}) is not None:
+    existing = db.users.find_one({"email": email})
+    if existing is not None and existing.get("role") == "admin":
         return
     now = utcnow()
-    db.users.insert_one(
-        {
-            "name": settings.admin_name or "System Administrator",
-            "email": email,
-            "password_hash": hash_password(password),
-            "role": "admin",
-            "is_active": True,
-            "created_at": now,
-            "updated_at": now,
-        }
-    )
+    fields = {
+        "name": settings.admin_name or "System Administrator",
+        "email": email,
+        "password_hash": hash_password(password),
+        "role": "admin",
+        "is_active": True,
+        "updated_at": now,
+    }
+    if existing is None:
+        fields["created_at"] = now
+        db.users.insert_one(fields)
+    else:
+        db.users.update_one({"_id": existing["_id"]}, {"$set": fields})

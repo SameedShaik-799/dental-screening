@@ -105,10 +105,9 @@ Tests use an in-memory database and a fake predictor. They cover registration, l
 
 ## Deploy
 
-- Frontend: Vercel, root directory `frontend`. Set `VITE_API_BASE_URL` to the public API origin plus `/api`. `vercel.json` rewrites client routes to `index.html`.
-- Backend: Render, using `render.yaml`. The demo blueprint uses in-memory mongomock so no Atlas account is needed; user and screening records are lost when the service restarts. The deployed model checkpoint is tracked with Git LFS and pulled during the Render build. Use a 2 GB Render instance for model inference; the 512 MB free instance is too small for the loaded model. Render generates the deployment admin password, which is separate from the local demo password.
-- Frontend: Set Vercel's `VITE_API_BASE_URL` to the Render service URL ending in `/api`, and set Render's `CORS_ORIGINS` to the Vercel site URL. The local `.env` and `guide.md` are excluded from Git; the latter contains local demo credentials.
-- Persistent database (optional for the demo): To retain users and screenings across restarts, configure MongoDB Atlas by setting `USE_MONGOMOCK=false` and providing `MONGODB_URI`; the default Render demo mode is not persistent.
+The latest Vercel backend setup is documented in [`VERCEL_DEPLOYMENT.md`](VERCEL_DEPLOYMENT.md). It deploys this Flask API as a Vercel Python Function, uses a MongoDB connection for persistent accounts and screening records, and uses a private Vercel Blob store for uploaded images. The Vercel frontend remains a separate project with root directory `frontend`.
+
+The earlier Render setup remains in `render.yaml`; the Render Free instance previously ran out of memory while loading the model. Do not point the public frontend at that failed service. `.env` and `guide.md` are excluded from Git; never publish credentials.
 
 ## Disclaimer
 

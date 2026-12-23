@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import threading
 import uuid
+from io import BytesIO
 from pathlib import Path
 
 from flask import Blueprint, Response, current_app, g, request
@@ -11,6 +12,7 @@ from werkzeug.utils import secure_filename
 from app.extensions import limiter
 from app.middleware.auth import jwt_required
 from app.services.database import parse_object_id, screening_for_owner, utcnow
+from app.services.image_storage import read_image, save_image
 from app.services.screening import delete_image_file, owned_screening, user_dashboard
 from app.utils.responses import error, ok
 from app.utils.validators import validate_and_strip_image
@@ -20,9 +22,7 @@ _infer_lock = threading.Lock()
 
 
 def _storage_dir() -> Path:
-    path = Path(current_app.config["IMAGE_STORAGE_DIR"])
-    path.mkdir(parents=True, exist_ok=True)
-    return path
+    return Path(current_app.config["IMAGE_STORAGE_DIR"])
 
 
 def _predictor():
@@ -74,10 +74,10 @@ def predict():
         return error("The model could not classify this image.", 500)
 
     image_name = f"{uuid.uuid4().hex}.jpg"
-    (_storage_dir() / image_name).write_bytes(stripped)
+    image_ref = save_image(_storage_dir(), image_name, stripped)
     doc = {
         "user_id": g.current_user["_id"],
-        "image_ref": image_name,
+        "image_ref": image_ref,
         "original_filename": secure_filename(upload.filename)[:180],
         "image_width": width,
         "image_height": height,
@@ -146,11 +146,10 @@ def get_image(screening_id: str):
     doc = owned_screening(current_app.config["DB"], g.current_user["_id"], oid)
     if doc is None:
         return error("Screening not found.", 404)
-    path = (_storage_dir() / doc["image_ref"]).resolve()
-    if not path.exists():
+    image_bytes = read_image(_storage_dir(), doc["image_ref"])
+    if image_bytes is None:
         return error("Stored image is missing.", 404)
-    # Read fully so Windows can delete the file later in the same process.
-    return Response(path.read_bytes(), mimetype="image/jpeg")
+    return Response(image_bytes, mimetype="image/jpeg")
 
 
 @bp.delete("/predictions/<screening_id>")
@@ -181,12 +180,12 @@ def gradcam(screening_id: str):
     doc = owned_screening(current_app.config["DB"], g.current_user["_id"], oid)
     if doc is None:
         return error("Screening not found.", 404)
-    path = _storage_dir() / doc["image_ref"]
-    if not path.exists():
+    image_bytes = read_image(_storage_dir(), doc["image_ref"])
+    if image_bytes is None:
         return error("Stored image is missing.", 404)
     from PIL import Image
 
-    with Image.open(path) as img:
+    with Image.open(BytesIO(image_bytes)) as img:
         rgb = img.convert("RGB")
         try:
             with _infer_lock:
